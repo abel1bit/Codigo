@@ -1,0 +1,151 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    font-family: sans-serif;
+    background: #87CEEB;
+}
+
+/* Escenario */
+.sky { height: 60vh; position: relative; }
+.sun {
+    position: absolute; top: 40px; right: 60px;
+    width: 60px; height: 60px;
+    background: #FFD700; border-radius: 50%;
+    box-shadow: 0 0 30px #FFD700;
+}
+
+.grass { height: 40vh; background: #2d912d; }
+
+/* Semáforo */
+.traffic-light-post {
+    position: absolute;
+    bottom: 25vh;
+    width: 10px;
+    height: 150px;
+    background: #333;
+    z-index: 10;
+}
+
+.traffic-light {
+    position: absolute;
+    top: -60px;
+    left: -15px;
+    width: 40px;
+    height: 100px;
+    background: #222;
+    border-radius: 5px;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.light {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: #444; /* Apagado */
+}
+
+/* Animación de Luces (Ciclo de 10 segundos) */
+.red { animation: light-red 10s infinite; }
+.green { animation: light-green 10s infinite; }
+
+@keyframes light-red {
+    0%, 50% { background: #ff0000; box-shadow: 0 0 15px #ff0000; }
+    51%, 100% { background: #444; }
+}
+
+@keyframes light-green {
+    0%, 50% { background: #444; }
+    51%, 100% { background: #00ff00; box-shadow: 0 0 15px #00ff00; }
+}
+
+/* Carretera */
+.road {
+    position: absolute; bottom: 10vh;
+    width: 100%; height: 160px;
+    background: #444; border-top: 4px solid #fff; border-bottom: 4px solid #fff;
+    display: flex; align-items: center;
+}
+
+.road-line { width: 100%; height: 4px; border-top: 4px dashed white; opacity: 0.5; }
+
+/* --- CARRO (Animación con parada) --- */
+.car-container {
+    position: absolute;
+    top: 20px;
+    left: -200px;
+    animation: drive-stop 10s linear infinite;
+}
+
+@keyframes drive-stop {
+    0% { transform: translateX(0); }
+    /* Llega al semáforo (60% del camino aprox) en el segundo 4 */
+    40% { transform: translateX(calc(60vw - 100px)); } 
+    /* Se queda quieto hasta el segundo 6 */
+    60% { transform: translateX(calc(60vw - 100px)); } 
+    /* Sigue su camino */
+    100% { transform: translateX(110vw); }
+}
+
+.car-body {
+    width: 110px; height: 35px;
+    background: #e74c3c; border-radius: 10px 40px 5px 5px;
+    position: relative;
+}
+
+.car-top {
+    width: 60px; height: 25px; background: #333;
+    position: absolute; top: -20px; left: 15px; border-radius: 20px 20px 0 0;
+}
+
+.wheel {
+    width: 25px; height: 25px; background: #222;
+    border: 3px solid #777; border-radius: 50%;
+    position: absolute; bottom: -12px;
+    animation: spin-stop 10s linear infinite; /* Ruedas también se detienen */
+}
+
+@keyframes spin-stop {
+    0%, 39% { transform: rotate(0deg); } /* Inicia giro en código de rotación normal */
+    0% { transform: rotate(0deg); }
+    40% { transform: rotate(1000deg); }
+    60% { transform: rotate(1000deg); } /* Parada de rueda */
+    100% { transform: rotate(3000deg); }
+}
+
+.w1 { left: 10px; }
+.w2 { right: 15px; }
+
+/* --- CARRETA (Sigue de largo) --- */
+.cart-container {
+    position: absolute; bottom: 30px;
+    animation: drive-simple 15s linear infinite;
+}
+
+@keyframes drive-simple {
+    from { transform: translateX(-200px); }
+    to { transform: translateX(110vw); }
+}
+
+.cart-body { width: 90px; height: 30px; background: #8B4513; position: relative; }
+.cart-wheel {
+    width: 45px; height: 45px; border: 4px solid #5D2906;
+    border-radius: 50%; position: absolute; bottom: -22px;
+    animation: rotate-simple 3s linear infinite;
+}
+.cart-wheel::after {
+    content: ""; position: absolute; top: 50%; left: 0;
+    width: 100%; height: 2px; background: #5D2906;
+}
+
+@keyframes rotate-simple { 100% { transform: rotate(360deg); } }
+.cw1 { left: 5px; }
+.cw2 { right: 5px; }
